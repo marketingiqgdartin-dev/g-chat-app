@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>G-Chat — Download for Android &amp; iPhone</title>
+  <meta name="description" content="G-Chat is a WhatsApp-style messenger. Download the Android APK, or add the web app to your iPhone Home Screen." />
+  <meta name="theme-color" content="#075E54" />
+  <link rel="icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <style>
+    :root {
+      --green: #075E54;
+      --green-2: #128C7E;
+      --mint: #25D366;
+      --bg: #0E161B;
+      --card: #152028;
+      --text: #F4F7F8;
+      --muted: #A8B5BA;
+      --line: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { min-height: 100vh; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+    header { text-align: center; }
+    .logo { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
+    h1 { margin: 18px 0 6px; font-size: 40px; letter-spacing: -0.04em; }
+    .tag { color: var(--muted); font-size: 17px; line-height: 1.45; margin: 0 auto 28px; max-width: 28rem; }
+    .actions { display: grid; gap: 12px; margin-bottom: 28px; }
+    @media (min-width: 560px) { .actions { grid-template-columns: 1fr 1fr; } }
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 18px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px;
+      border: 0; cursor: pointer;
+    }
+    .btn-android { background: var(--mint); color: #053226; }
+    .btn-iphone { background: #fff; color: var(--green); }
+    .btn:hover { filter: brightness(1.05); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+    h2 { margin: 0 0 10px; font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mint); }
+    ol, ul { margin: 0; padding-left: 1.2rem; color: var(--text); }
+    li { margin: 8px 0; line-height: 1.45; color: #d7e0e3; }
+    .features { display: grid; gap: 8px; }
+    .features li { list-style: none; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); color: #d7e0e3; }
+    .features li:last-child { border-bottom: 0; }
+    footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px; }
+    footer a { color: #9fe7c4; }
+    .note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img class="logo" src="icon-192.png" alt="G-Chat icon" width="96" height="96" />
+      <h1>G-Chat</h1>
+      <p class="tag">WhatsApp-style messaging for Android and iPhone. Chats, groups, status, calls, and end-to-end encryption — including a built-in demo mode.</p>
+    </header>
+
+    <div class="actions">
+      <a class="btn btn-android" href="https://github.com/marketingiqgdartin-dev/g-chat-app/releases/download/v1.0.0/g-chat-android.apk">
+        Android: Download APK
+      </a>
+      <a class="btn btn-iphone" href="app/">
+        iPhone: Open web app
+      </a>
+    </div>
+
+    <section class="card">
+      <h2>iPhone</h2>
+      <ol>
+        <li>Open this site in <strong>Safari</strong> (not Chrome or in-app browsers).</li>
+        <li>Tap <strong>iPhone: Open web app</strong> above.</li>
+        <li>Tap the <strong>Share</strong> button at the bottom of Safari.</li>
+        <li>Tap <strong>Add to Home Screen</strong>, then Add. G-Chat appears on your Home Screen and opens like an app.</li>
+      </ol>
+      <p class="note">A signed iOS .ipa is not available without an Apple Developer account. The Home Screen web app is the iPhone install path.</p>
+    </section>
+
+    <section class="card">
+      <h2>Android</h2>
+      <ol>
+        <li>Tap <strong>Android: Download APK</strong> and open the file when it finishes.</li>
+        <li>If Android blocks the install, allow installs from this browser or from unknown sources, then try again.</li>
+        <li>This is a debug <code>arm64-v8a</code> build (package <code>app.gchat.mobile</code>), for phones with 64-bit ARM chips — which is almost every current Android phone.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>What’s inside</h2>
+      <ul class="features">
+        <li>1:1 and group chats, replies, reactions, and read ticks</li>
+        <li>Photos, documents, and voice notes</li>
+        <li>24-hour Status updates</li>
+        <li>Voice and video call screens</li>
+        <li>End-to-end encryption with a safety-number check</li>
+        <li>Works in demo mode immediately, no sign-in required</li>
+      </ul>
+    </section>
+
+    <footer>
+      Source and releases on
+      <a href="https://github.com/marketingiqgdartin-dev/g-chat-app">GitHub</a>.
+    </footer>
+  </div>
+</body>
+</html>
