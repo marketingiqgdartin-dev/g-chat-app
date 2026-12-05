@@ -1,4 +1,5 @@
 import { Avatar } from '@/src/components/Avatar';
+import { BrandMark } from '@/src/components/BrandMark';
 import { AppHeader } from '@/src/components/AppHeader';
 import { useApp } from '@/src/state/AppProvider';
 import { useTheme, type ThemePreference } from '@/src/theme/ThemeProvider';
@@ -66,6 +67,11 @@ export default function SettingsScreen() {
         >
           <Row icon="log-out" title="Sign out" detail={mode === 'demo' ? 'Leave the demo and open the sign-in screen.' : 'End this session on this device.'} colors={colors} />
         </Pressable>
+        <View style={styles.about}>
+          <BrandMark width={88} />
+          <Text style={{ color: colors.text, fontSize: 18, fontWeight: '800', marginTop: 8 }}>G-Chat</Text>
+          <Text style={{ color: colors.muted, marginTop: 2 }}>Garuda Intelligence</Text>
+        </View>
       </ScrollView>
     </View>
   );
@@ -90,4 +96,5 @@ const styles = StyleSheet.create({
   segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 12 },
   card: { marginHorizontal: 16, borderRadius: 14, padding: 14 },
   row: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, alignItems: 'center' },
+  about: { alignItems: 'center', paddingTop: 28, paddingBottom: 8 },
 });

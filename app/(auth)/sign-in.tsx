@@ -1,3 +1,4 @@
+import { BrandMark } from '@/src/components/BrandMark';
 import { useApp } from '@/src/state/AppProvider';
 import { useTheme } from '@/src/theme/ThemeProvider';
 import { Redirect, useRouter } from 'expo-router';
@@ -40,7 +41,8 @@ export default function SignInScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.header }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={{ paddingTop: insets.top + 28, paddingHorizontal: 24, paddingBottom: 28 }}>
+      <View style={{ paddingTop: insets.top + 18, paddingHorizontal: 24, paddingBottom: 22 }}>
+        <BrandMark width={92} />
         <Text style={styles.mark}>G-Chat</Text>
         <Text style={styles.tag}>Private messages for the people you actually talk to. Text, photos, voice notes, and calls — sealed on the device.</Text>
       </View>
@@ -163,7 +165,7 @@ function Primary({ label, onPress, disabled }: { label: string; onPress: () => v
 }
 
 const styles = StyleSheet.create({
-  mark: { color: '#fff', fontSize: 36, fontWeight: '800' },
+  mark: { color: '#fff', fontSize: 36, fontWeight: '800', marginTop: 8 },
   tag: { color: 'rgba(255,255,255,0.86)', marginTop: 8, fontSize: 16, lineHeight: 22 },
   card: { flex: 1, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20 },
   switch: { flexDirection: 'row', borderRadius: 12, padding: 4, marginBottom: 16 },
