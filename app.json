@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "G-Chat",
+    "slug": "g-chat",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "gchat",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.gchat.mobile",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "G-Chat uses the microphone for voice notes and calls.",
+        "NSCameraUsageDescription": "G-Chat uses the camera for photos and video calls.",
+        "NSPhotoLibraryUsageDescription": "G-Chat uses your photos when you send images or set a profile photo.",
+        "NSPhotoLibraryAddUsageDescription": "G-Chat saves photos you choose to keep from a chat.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.gchat.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#075E54",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_MEDIA_IMAGES"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "G-Chat",
+      "shortName": "G-Chat",
+      "description": "WhatsApp-style messaging with end-to-end encryption.",
+      "themeColor": "#075E54",
+      "backgroundColor": "#0E161B",
+      "display": "standalone",
+      "orientation": "portrait",
+      "lang": "en"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#075E54"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "G-Chat uses the microphone for voice notes and calls."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "G-Chat uses your photos when you send images or set a profile photo.",
+          "cameraPermission": "G-Chat uses the camera for photos and video calls.",
+          "microphonePermission": "G-Chat uses the microphone for voice notes and calls."
+        }
+      ],
+      "expo-image"
+    ],
+    "experiments": {
+      "typedRoutes": false,
+      "baseUrl": "/g-chat-app/app"
+    }
+  }
+}
