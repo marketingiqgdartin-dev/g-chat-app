@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject iOS PWA meta tags into the Expo web export (output: single)."""
+"""Inject PWA tags and a GitHub Pages SPA fallback into the Expo web export."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "dist"
@@ -33,5 +33,7 @@ html = html.replace(
     1,
 )
 INDEX.write_text(html)
+# GitHub Pages serves /404.html for unknown URLs and keeps the original path.
+# Asset URLs in this file are absolute, so the same shell works at the site root.
 (ROOT / "404.html").write_text(html)
 print("patched", INDEX, "and 404.html")

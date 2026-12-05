@@ -1,4 +1,5 @@
 import { AppHeader } from '@/src/components/AppHeader';
+import { friendlyMessage } from '@/src/lib/errors';
 import { useApp } from '@/src/state/AppProvider';
 import { useTheme } from '@/src/theme/ThemeProvider';
 import * as ImagePicker from 'expo-image-picker';
@@ -17,6 +18,7 @@ export default function NewStatusScreen() {
   const [bg, setBg] = useState(BACKGROUNDS[0]);
   const [image, setImage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const pick = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -59,12 +61,14 @@ export default function NewStatusScreen() {
           setBusy(true);
           void postStatus({ kind, text, bgColor: bg, mediaUrl: image })
             .then(() => router.back())
+            .catch((caught: unknown) => setNotice(friendlyMessage(caught, 'That update was not posted.')))
             .finally(() => setBusy(false));
         }}
         style={[styles.post, { opacity: busy ? 0.6 : 1 }]}
       >
         <Text style={styles.postText}>{busy ? 'Posting…' : 'Share update'}</Text>
       </Pressable>
+      {notice ? <Text style={{ color: '#E11D48', textAlign: 'center', marginBottom: 12 }}>{notice}</Text> : null}
     </View>
   );
 }

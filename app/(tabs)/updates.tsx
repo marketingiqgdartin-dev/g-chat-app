@@ -23,12 +23,19 @@ export default function UpdatesScreen() {
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <AppHeader title="Updates" subtitle="Stories disappear after 24 hours" />
       <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
-        <Pressable onPress={() => router.push('/status/new')} style={[styles.mine, { borderBottomColor: colors.border }]}>
+        <Pressable
+          onPress={() => (mine[0] && user ? router.push(`/status/${user.id}`) : router.push('/status/new'))}
+          style={[styles.mine, { borderBottomColor: colors.border }]}
+        >
           <View>
             <Avatar name={user?.displayName ?? 'You'} color={user?.avatarColor ?? colors.accent} uri={mine[0]?.mediaUrl || user?.avatarUrl} size={54} />
-            <View style={[styles.plus, { backgroundColor: colors.fab, borderColor: colors.bg }]}>
+            <Pressable
+              accessibilityLabel="New status"
+              onPress={() => router.push('/status/new')}
+              style={[styles.plus, { backgroundColor: colors.fab, borderColor: colors.bg }]}
+            >
               <Ionicons name="add" size={14} color="#fff" />
-            </View>
+            </Pressable>
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ color: colors.text, fontSize: 17, fontWeight: '700' }}>My status</Text>

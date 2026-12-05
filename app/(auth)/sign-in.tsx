@@ -48,11 +48,21 @@ export default function SignInScreen() {
       </View>
       <View style={[styles.card, { backgroundColor: colors.bg }]}>
         <View style={[styles.switch, { backgroundColor: colors.search }]}>
-          {(['email', 'phone'] as const).map((item) => (
-            <Pressable key={item} onPress={() => setMethod(item)} style={[styles.switchItem, method === item && { backgroundColor: colors.surface }]}>
-              <Text style={{ color: colors.text, fontWeight: '700', textTransform: 'capitalize' }}>{item}</Text>
-            </Pressable>
-          ))}
+          {(['email', 'phone'] as const).map((item) => {
+            const label = item === 'email' ? 'Email' : 'Phone';
+            return (
+              <Pressable
+                key={item}
+                accessibilityRole="tab"
+                accessibilityLabel={label}
+                accessibilityState={{ selected: method === item }}
+                onPress={() => setMethod(item)}
+                style={[styles.switchItem, method === item && { backgroundColor: colors.surface }]}
+              >
+                <Text style={{ color: colors.text, fontWeight: '700' }}>{label}</Text>
+              </Pressable>
+            );
+          })}
         </View>
 
         {method === 'email' ? (

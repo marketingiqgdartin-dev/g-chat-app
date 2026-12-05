@@ -9,15 +9,9 @@ export default function Root({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
-        />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
         <title>G-Chat</title>
-        <meta
-          name="description"
-          content="WhatsApp-style messaging with end-to-end encryption. Use G-Chat in the browser or add it to your iPhone Home Screen."
-        />
+        <meta name="description" content="WhatsApp-style messaging with end-to-end encryption." />
         <meta name="theme-color" content="#075E54" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,8 +26,7 @@ export default function Root({ children }: { children: ReactNode }) {
         <ScrollViewStyleReset />
         <style
           dangerouslySetInnerHTML={{
-            __html:
-              'html, body, #root { height: 100%; background: #0E161B; } body { margin: 0; }',
+            __html: 'html, body, #root { height: 100%; background: #0E161B; } body { margin: 0; }',
           }}
         />
       </head>

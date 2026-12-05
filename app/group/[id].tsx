@@ -1,5 +1,6 @@
 import { AppHeader } from '@/src/components/AppHeader';
 import { Avatar } from '@/src/components/Avatar';
+import { friendlyMessage } from '@/src/lib/errors';
 import { useApp } from '@/src/state/AppProvider';
 import { useTheme } from '@/src/theme/ThemeProvider';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -13,6 +14,7 @@ export default function GroupInfoScreen() {
   const { colors } = useTheme();
   const router = useRouter();
   const [adding, setAdding] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   if (!conversation || conversation.kind !== 'group') {
     return (
       <View style={{ flex: 1, backgroundColor: colors.bg, alignItems: 'center', justifyContent: 'center' }}>
@@ -77,11 +79,14 @@ export default function GroupInfoScreen() {
               Alert.alert('Choose another admin', 'Make someone else an admin before you leave.');
               return;
             }
-            void app.removeMember(conversation.id, app.user?.id ?? '').then(() => router.replace('/(tabs)'));
+            void app.removeMember(conversation.id, app.user?.id ?? '')
+              .then(() => router.replace('/(tabs)'))
+              .catch((caught: unknown) => setNotice(friendlyMessage(caught, 'You are still in this group.')));
           }}
           style={styles.leave}
         >
           <Text style={{ color: colors.danger, fontWeight: '800' }}>Leave group</Text>
+          {notice ? <Text style={{ color: colors.danger, marginTop: 8 }}>{notice}</Text> : null}
         </Pressable>
       </ScrollView>
     </View>

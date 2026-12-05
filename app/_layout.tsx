@@ -1,5 +1,6 @@
 import 'react-native-get-random-values';
 
+import { AppErrorBoundary, FriendlyError } from '@/src/components/AppErrorBoundary';
 import { CallLayer } from '@/src/components/CallLayer';
 import { AppProvider } from '@/src/state/AppProvider';
 import { ThemeProvider, useTheme } from '@/src/theme/ThemeProvider';
@@ -9,7 +10,9 @@ import { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-export { ErrorBoundary } from 'expo-router';
+export function ErrorBoundary({ error, retry }: { error: Error; retry: () => void }) {
+  return <FriendlyError error={error} onRetry={retry} />;
+}
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -21,12 +24,14 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <AppProvider>
-          <Frame>
-            <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
-            <CallLayer />
-          </Frame>
-        </AppProvider>
+        <AppErrorBoundary>
+          <AppProvider>
+            <Frame>
+              <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }} />
+              <CallLayer />
+            </Frame>
+          </AppProvider>
+        </AppErrorBoundary>
       </ThemeProvider>
     </SafeAreaProvider>
   );

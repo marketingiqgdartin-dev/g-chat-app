@@ -1,4 +1,5 @@
 import type { OutgoingAttachment } from '@/src/data/types';
+import { friendlyMessage } from '@/src/lib/errors';
 import { useTheme } from '@/src/theme/ThemeProvider';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import {
@@ -32,6 +33,7 @@ export function Composer({ value, onChange, onSend, onAttach, reply, onCancelRep
   const [recording, setRecording] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [simulated, setSimulated] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const simulatedRef = useRef(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -39,45 +41,61 @@ export function Composer({ value, onChange, onSend, onAttach, reply, onCancelRep
     if (timer.current) clearInterval(timer.current);
   }, []);
 
+  const fail = (caught: unknown, fallback: string) => {
+    const message = friendlyMessage(caught, fallback);
+    setNotice(message);
+    Alert.alert('G-Chat', message);
+  };
+
   const pickImage = async (camera: boolean) => {
     setSheetOpen(false);
-    const permission = camera
-      ? await ImagePicker.requestCameraPermissionsAsync()
-      : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      Alert.alert('Permission needed', camera ? 'Camera access is off for G-Chat.' : 'Photo access is off for G-Chat.');
-      return;
+    setNotice(null);
+    try {
+      const permission = camera
+        ? await ImagePicker.requestCameraPermissionsAsync()
+        : await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        fail(null, camera ? 'Camera access is off, so this photo was not added.' : 'Photo access is off, so this picture was not added.');
+        return;
+      }
+      const result = camera
+        ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.7 })
+        : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.75 });
+      if (result.canceled) return;
+      const asset = result.assets[0];
+      onAttach({
+        kind: 'image',
+        mediaUrl: asset.uri,
+        mime: asset.mimeType ?? 'image/jpeg',
+        name: asset.fileName ?? 'photo.jpg',
+        size: asset.fileSize ?? 0,
+        caption: value.trim(),
+      });
+      onChange('');
+    } catch (caught) {
+      fail(caught, camera ? 'The camera is not available right now.' : 'The photo library is not available right now.');
     }
-    const result = camera
-      ? await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.7 })
-      : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.75 });
-    if (result.canceled) return;
-    const asset = result.assets[0];
-    onAttach({
-      kind: 'image',
-      mediaUrl: asset.uri,
-      mime: asset.mimeType ?? 'image/jpeg',
-      name: asset.fileName ?? 'photo.jpg',
-      size: asset.fileSize ?? 0,
-      caption: value.trim(),
-    });
-    onChange('');
   };
 
   const pickDocument = async () => {
     setSheetOpen(false);
-    const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: false });
-    if (result.canceled) return;
-    const asset = result.assets[0];
-    onAttach({
-      kind: 'file',
-      mediaUrl: asset.uri,
-      mime: asset.mimeType ?? 'application/octet-stream',
-      name: asset.name,
-      size: asset.size ?? 0,
-      caption: value.trim(),
-    });
-    onChange('');
+    setNotice(null);
+    try {
+      const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: false });
+      if (result.canceled) return;
+      const asset = result.assets[0];
+      onAttach({
+        kind: 'file',
+        mediaUrl: asset.uri,
+        mime: asset.mimeType ?? 'application/octet-stream',
+        name: asset.name,
+        size: asset.size ?? 0,
+        caption: value.trim(),
+      });
+      onChange('');
+    } catch (caught) {
+      fail(caught, 'That document could not be attached.');
+    }
   };
 
   const startRecording = async () => {
@@ -139,8 +157,9 @@ export function Composer({ value, onChange, onSend, onAttach, reply, onCancelRep
     });
   };
 
-  return (
+    return (
     <View style={{ backgroundColor: colors.header }}>
+      {notice ? <Text style={{ color: '#FFE8A3', paddingHorizontal: 14, paddingTop: 8, fontSize: 13 }}>{notice}</Text> : null}
       {reply ? (
         <View style={[styles.reply, { backgroundColor: colors.surface, borderLeftColor: colors.accent }]}>
           <View style={{ flex: 1 }}>

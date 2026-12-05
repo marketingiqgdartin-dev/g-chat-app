@@ -1,5 +1,6 @@
 import { AppHeader } from '@/src/components/AppHeader';
 import { Avatar } from '@/src/components/Avatar';
+import { friendlyMessage } from '@/src/lib/errors';
 import { useApp } from '@/src/state/AppProvider';
 import { useTheme } from '@/src/theme/ThemeProvider';
 import * as ImagePicker from 'expo-image-picker';
@@ -19,6 +20,7 @@ export default function ProfileScreen() {
   const [color, setColor] = useState(user?.avatarColor ?? COLORS[0]);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const pick = async () => {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -51,13 +53,18 @@ export default function ProfileScreen() {
           onPress={() => {
             setBusy(true);
             void updateProfile({ displayName: name.trim(), about: about.trim(), avatarUrl, avatarColor: color })
-              .then(() => setSaved(true))
+              .then(() => {
+                setSaved(true);
+                setNotice(null);
+              })
+              .catch((caught: unknown) => setNotice(friendlyMessage(caught, 'That profile change was not saved.')))
               .finally(() => setBusy(false));
           }}
           style={[styles.save, { opacity: name.trim().length < 2 ? 0.5 : 1 }]}
         >
           <Text style={styles.saveText}>{busy ? 'Saving…' : saved ? 'Saved' : 'Save profile'}</Text>
         </Pressable>
+        {notice ? <Text style={{ color: colors.danger, marginTop: 8 }}>{notice}</Text> : null}
       </View>
     </View>
   );

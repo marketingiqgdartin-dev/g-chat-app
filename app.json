@@ -28,11 +28,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "permissions": [
-        "android.permission.CAMERA",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.READ_MEDIA_IMAGES"
-      ],
+      "permissions": ["android.permission.CAMERA", "android.permission.RECORD_AUDIO", "android.permission.READ_MEDIA_IMAGES"],
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -41,12 +37,12 @@
       "favicon": "./assets/images/favicon.png",
       "name": "G-Chat",
       "shortName": "G-Chat",
-      "themeColor": "#075E54",
-      "backgroundColor": "#FFFFFF",
       "description": "WhatsApp-style messaging with end-to-end encryption.",
       "display": "standalone",
       "orientation": "portrait",
-      "lang": "en"
+      "lang": "en",
+      "themeColor": "#075E54",
+      "backgroundColor": "#FFFFFF"
     },
     "plugins": [
       "expo-router",
@@ -76,8 +72,7 @@
       "expo-image"
     ],
     "experiments": {
-      "typedRoutes": false,
-      "baseUrl": "/g-chat-app/app"
+      "typedRoutes": false
     }
   }
 }

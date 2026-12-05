@@ -56,7 +56,7 @@
     "build:android:apk": "eas build --platform android --profile preview",
     "build:ios:ipa": "eas build --platform ios --profile preview",
     "build:ios:sim": "eas build --platform ios --profile development",
-    "export:web": "expo export --platform web && python3 scripts/patch-web-html.py"
+    "export:web": "EXPO_WEB_EXPORT=1 expo export --platform web && python3 scripts/patch-web-html.py"
   },
   "private": true
 }
